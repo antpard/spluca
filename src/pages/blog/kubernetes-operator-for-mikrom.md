@@ -237,3 +237,5 @@ The operator is running as a standalone controller. The migration of `mikrom-api
    automatically, removing the need to set `agentAddress` in the spec.
 
 The CRD and the source are at [github.com/spluca/mikrom-operator](https://github.com/spluca/mikrom-operator).
+
+Related: [Designing a Reliable Kubernetes Platform for Small Teams](/blog/designing-a-reliable-kubernetes-platform) covers the platform these CRDs run on. Operators, custom controllers, and cluster design are part of my [Kubernetes platform engineering](/services/kubernetes-platform-engineering) work.

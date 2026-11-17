@@ -330,3 +330,5 @@ A few things are still on the roadmap:
 - **Pre-built image support** — allowing `POST /api/v1/vms` to accept a Docker image reference (instead of source code) and skip the `pack build` step, going straight to `ExtractRootfs`.
 
 Happy hacking
+
+Related: [MicroVMs for Secure Multi-Tenant Edge Workloads](/blog/micro-virtual-machines) explains why Firecracker is the isolation layer underneath this pipeline. Buildpacks and microVM infrastructure are part of my [cloud architecture and infrastructure](/services/cloud-architecture) work.

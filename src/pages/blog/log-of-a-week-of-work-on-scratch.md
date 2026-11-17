@@ -48,3 +48,5 @@ The dashboard itself went through a deliberate visual pass this week — an **Ap
 ## ✅ In short
 
 None of this week's work is a single headline. It's the accumulation of a platform learning to fail gracefully — extraction that recovers and explains itself instead of returning silence, a worker that owns its browser instead of trusting a shared lock file, health signals that reflect what's actually running, and a public surface (OpenAPI, two SDKs, an MCP server) built for other programs to depend on. That is what a scraping platform looks like once it stops being tested against friendly pages and starts being tested against the web.
+
+Related: [Introducing Scratch](/blog/introducing-scratch) describes the platform this week of work built on. The Rust, PostgreSQL, and API design behind it falls under my [backend development](/services/backend-development) service.

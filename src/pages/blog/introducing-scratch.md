@@ -37,3 +37,5 @@ The opt-in residential proxy network exists in service of that goal, not as a se
 Scratch is early, and the parts that make it interesting to a systems or data engineer are exactly the parts that benefit from more eyes: the Axum API's execution model, the PostgreSQL schema for scraper and job state, the Dagger CI pipeline, and the residential proxy's node/gateway protocol.
 
 If you work with Rust, Next.js, PostgreSQL, or scraping infrastructure and any of this sounds like your kind of problem, clone the repo, run `make install && make db-up && make api-dev && make ui-dev`, and see what breaks. Issues, pull requests, and design discussions are welcome on the [GitHub repository](https://github.com/spluca/scratch) — and if you'd rather talk it through first, reach me at [hola@spluca.org](mailto:hola@spluca.org).
+
+Related: [Log of a Week of Work on Scratch](/blog/log-of-a-week-of-work-on-scratch) follows what happened next. The Rust and Axum API behind the platform is the kind of work covered by my [backend development](/services/backend-development) service.

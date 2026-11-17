@@ -88,4 +88,6 @@ This is the kind of work covered by [cloud architecture and infrastructure](/ser
 
 The repository makes the full path visible—submission, validation, durable persistence, placement, leasing, cancellation, recovery, and a safe result projection—together with the acceptance criteria an isolated runtime must meet before it is trusted. mPaka is in private beta, so this case study describes engineering scope and architecture rather than claiming a customer result.
 
+For where this control plane fits in practice, see [The Best Use Cases for RustBox in Agentic AI Systems](/blog/rustbox-agentic-ai-use-cases).
+
 If your platform needs to run code it cannot trust, [contact me to discuss your execution boundary](/contact).

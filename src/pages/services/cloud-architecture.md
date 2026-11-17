@@ -24,3 +24,9 @@ I work with international teams dealing with reliability, security, or operating
 ## Technologies
 
 Kubernetes, Docker, Firecracker, Cloud Native Buildpacks, Terraform, AWS, GCP, Cloudflare Workers, and more.
+
+## Related reading
+
+- [MicroVMs vs Containers for Multi-Tenant Workloads](/blog/microvms-vs-containers-for-multitenant-workloads) — choosing an isolation boundary.
+- [Firecracker and Buildpacks](/blog/firecracker-and-buildpacks) — going from source code to a running microVM in one API call.
+- [MicroVMs for Secure Multi-Tenant Edge Workloads](/blog/micro-virtual-machines) — where microVM isolation pays off.

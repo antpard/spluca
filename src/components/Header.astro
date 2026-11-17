@@ -4,7 +4,10 @@ import Anchor from "./common/Anchor.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 
 const isActive = (url: string) => Astro.url.pathname === url || (url !== "/" && Astro.url.pathname.startsWith(`${url}/`));
-const navigationEntries = Object.entries(GLOBAL.menu).filter(([label]) => label !== "home" && label !== "contact");
+// The header keeps the primary path through the site; "topics" is a discovery
+// aid and lives in the footer, which links every destination.
+const secondaryEntries = ["home", "contact", "topics"];
+const navigationEntries = Object.entries(GLOBAL.menu).filter(([label]) => !secondaryEntries.includes(label));
 ---
 
 <header

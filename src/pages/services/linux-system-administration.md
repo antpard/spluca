@@ -68,3 +68,8 @@ I work with teams facing security gaps, recurring incidents, or unclear operatio
 | **Security** | OpenSSH, fail2ban, AIDE, Lynis, CIS-CAT, WireGuard |
 | **Networking** | HAProxy, keepalived, BIND, Unbound, nftables, iptables |
 | **Automation** | Ansible, Bash, systemd, cron, Prometheus, netdata |
+
+## Related reading
+
+- [Debugging firecracker-containerd from scratch](/blog/debugging-firecracker-containerd) — host-level troubleshooting on a bare-metal Debian box.
+- [Mikrom August 2026 Update](/blog/mikrom-august-2026-update) — Debian packaging, Ansible, and a Ceph-backed storage layer.

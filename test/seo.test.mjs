@@ -559,3 +559,60 @@ test("every content page has a meta description search engines can show in full"
 
   assert.deepEqual(offenders, []);
 });
+
+test("the footer links every section, keeping each one hop from any page", async () => {
+  const [variables, footer] = await Promise.all([
+    readFile("src/lib/variables.ts", "utf8"),
+    readFile("src/components/Footer.astro", "utf8"),
+  ]);
+
+  assert.match(variables, /topics: "\/tags"/);
+  // The footer renders GLOBAL.menu in full, so every destination is reachable
+  // sitewide even when the header keeps a shorter primary path.
+  assert.match(footer, /Object\.entries\(GLOBAL\.menu\)\.map/);
+});
+
+test("service pages link to the articles that evidence them", async () => {
+  const services = ["backend-development", "cloud-architecture",
+    "kubernetes-platform-engineering", "linux-system-administration"];
+
+  for (const service of services) {
+    const page = await readFile(`src/pages/services/${service}.md`, "utf8");
+    assert.match(page, /## Related reading/, `${service} has no related reading`);
+    assert.match(page, /\]\(\/blog\//, `${service} links to no article`);
+  }
+});
+
+test("every technical article links onward to a service, project, or article", async () => {
+  // The Guerilla Open Access Manifesto is not technical and has no honest
+  // destination to link to.
+  const exempt = new Set(["guerrilla-open-manifesto.md"]);
+  const orphans = [];
+
+  for (const file of await readdir("src/pages/blog")) {
+    if (!file.endsWith(".md") || exempt.has(file)) continue;
+
+    const source = await readFile(`src/pages/blog/${file}`, "utf8");
+    if (!/\]\(\/(blog|services|projects|contact)/.test(source)) orphans.push(file);
+  }
+
+  assert.deepEqual(orphans, []);
+});
+
+test("no content page is left without an inbound internal link", async () => {
+  // The Guerilla Open Access Manifesto sits outside the technical content and
+  // has no page that would link to it honestly.
+  const exempt = new Set(["src/pages/blog/guerrilla-open-manifesto.md"]);
+  const pages = await readMarkdownPages();
+  const sources = pages.map(({ source }) => source).join("\n");
+  const unlinked = [];
+
+  for (const { path } of pages) {
+    if (exempt.has(path)) continue;
+    const [, type, file] = path.match(/^src\/pages\/(\w+)\/(.+)\.md$/);
+    const target = `](/${type}/${file})`;
+    if (!sources.includes(target)) unlinked.push(`${type}/${file}`);
+  }
+
+  assert.deepEqual(unlinked, []);
+});

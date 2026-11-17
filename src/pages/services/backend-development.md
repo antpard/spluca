@@ -59,3 +59,10 @@ I work with international teams on slow delivery, unreliable integrations, or di
 | **Go** | Gin, Chi, gRPC, Cobra, testify, Docker, Kubernetes |
 | **Rust** | Axum, Tokio, tonic, serde, tokio-postgres, sqlx |
 | **Common** | PostgreSQL, Redis, Docker, CI/CD, Git, Linux |
+
+## Related reading
+
+- [Building a REST API with Axum and Tokio](/blog/getting-started-with-axum-and-tokio) — asynchronous Rust services in practice.
+- [Rust vs Go for Infrastructure Backends](/blog/rust-vs-go-for-infrastructure-backends) — how I choose between the two.
+- [gRPC and Protocol Buffers for Backend Services](/blog/understanding-grpc-and-protocol-buffers) — typed service-to-service contracts.
+- [mPaka](/projects/mpaka) — a Rust control plane built around durable execution records.

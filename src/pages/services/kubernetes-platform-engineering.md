@@ -30,3 +30,9 @@ This is a good fit for teams migrating to Kubernetes, reducing platform toil, or
 ## Technologies
 
 Kubernetes, Docker, Cloud Native Buildpacks, Terraform, Linux, Prometheus, Grafana, containerd, and cloud or bare-metal infrastructure.
+
+## Related reading
+
+- [Designing a Reliable Kubernetes Platform for Small Teams](/blog/designing-a-reliable-kubernetes-platform) — the framework behind this work.
+- [Knative for Serverless Workloads on Kubernetes](/blog/knative-simplifying-serverless-development-on-kubernetes) — scale-to-zero and its operational trade-offs.
+- [Building a Kubernetes Operator for Mikrom](/blog/kubernetes-operator-for-mikrom) — CRDs and reconcilers against real infrastructure.

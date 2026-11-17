@@ -67,3 +67,5 @@ Our testing and build pipelines received major stability and dependency upgrades
 
 > [!NOTE]
 > All changes have been verified using our fast validation suite (`make ci-fast`) and full integration runs. Version `v0.4.5` is now live in production!
+
+Related: [Mikrom June 2026 Update](/blog/mikrom-june-2026-update) covers the platform this builds on, and [Mikrom August 2026 Update](/blog/mikrom-august-2026-update) continues it with infrastructure as code. The authentication, billing, and CI work described here is part of my [backend development](/services/backend-development) service.

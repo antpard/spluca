@@ -119,3 +119,5 @@ That combination is what makes the project interesting right now. Mikrom is not 
 Mikrom today is a Rust PaaS with a real workspace behind it, a modern stack, a clean separation of concerns, PostgreSQL provisioned through Neon, and a network direction influenced by fly.io’s 6PN model. The project’s direction is clear: build a platform that feels coherent from the CLI to the control plane, from the router to the mesh, and from local development to CI.
 
 That coherence is the main story now.
+
+Related: [Mikrom: Update of the Last 15 Days](/blog/mikrom-july-2026-update) continues from here. The control plane, routing, and CI work described above is the kind covered by my [backend development](/services/backend-development) and [cloud architecture](/services/cloud-architecture) services.

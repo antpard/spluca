@@ -70,13 +70,16 @@ export const GLOBAL = {
   // Profile image (used for structured data / social cards)
   profileImage: "apardo-512.jpg",
 
-  // Menu items
+  // Site destinations. The header shows the primary path through the site;
+  // the footer links all of them, which also keeps every section one hop from
+  // any page for crawlers.
   menu: {
     home: "/",
     about: "/about",
     projects: "/projects",
     services: "/services",
     blog: "/blog",
+    topics: "/tags",
     contact: "/contact",
   },
 };

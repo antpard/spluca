@@ -70,3 +70,5 @@ Worth calling out separately: the largest PR of the sprint went through a full *
 Mikrom looks the same on the surface, but it is a different platform underneath. It can now be brought up reproducibly with Terraform and Ansible, packaged as Debian packages, served from a Ceph-backed storage layer, watched through live log streaming and volume metrics, and secured at the repository level rather than the feature level.
 
 The shift this month is one of gravity, from a set of components into the single thing those components are building toward: a platform that someone else can stand up, operate, and trust. A platform is only as trustworthy as the story that gets it running — and that story is now written down, versioned, and reproducible. That coherence is the whole point, and the main story now.
+
+Related: [Mikrom Is Close to Production](/blog/mikrom-close-to-production) picks up where this month ends. Terraform, Ansible, and Debian packaging work like this falls under [cloud architecture](/services/cloud-architecture) and [Linux system administration](/services/linux-system-administration).

@@ -55,7 +55,10 @@ test("primary navigation exposes accessible menu state and active routes", async
   assert.match(header, /aria-controls="primary-navigation"/);
   assert.match(header, /aria-current=\{isActive\(url\) \? "page"/);
   assert.match(header, /url="\/"/);
-  assert.match(header, /filter\(\(\[label\]\) => label !== "home" && label !== "contact"\)/);
+  // Home, contact, and the topics hub have their own placements; the rest make
+  // up the primary path through the site.
+  assert.match(header, /const secondaryEntries = \["home", "contact", "topics"\];/);
+  assert.match(header, /filter\(\(\[label\]\) => !secondaryEntries\.includes\(label\)\)/);
 });
 
 test("all headings use the hero's readable font", async () => {

@@ -111,3 +111,5 @@ The best use cases for RustBox share a simple shape:
 Agentic AI makes execution more important, not less. A model can propose an action, but a production system still needs to decide whether that action is allowed, where it runs, how long it may continue, and what happens when the worker disappears.
 
 RustBox is an attempt to make those questions part of the system instead of leaving them to the prompt, the API process, or an operator's memory. That is where it can provide the most value: as a controlled execution layer underneath agents that need to do useful work without turning every action into an uncontrolled privilege boundary.
+
+RustBox is the internal name of [mPaka](/projects/mpaka), the control plane described here. Designing execution boundaries like these is part of my [backend development](/services/backend-development) and [cloud architecture](/services/cloud-architecture) work.

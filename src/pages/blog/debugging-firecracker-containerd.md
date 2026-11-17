@@ -282,3 +282,5 @@ verified working, the integration test suite can run against a real VM instead o
 
 The full host setup procedure is documented in
 [`firecracker-agent/docs/host-setup.md`](https://github.com/spluca/firecracker-agent/blob/main/docs/host-setup.md).
+
+Related: [Integrating mikrom-agent with firecracker-containerd](/blog/integrating-mikrom-agent-with-firecracker-containerd) covers the layer that sits on top of this stack. Host-level work like this is part of my [Linux system administration](/services/linux-system-administration) and [cloud architecture](/services/cloud-architecture) services.
