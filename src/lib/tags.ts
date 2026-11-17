@@ -3,6 +3,13 @@ import type {
   ProjectFrontmatter,
   ServiceFrontmatter,
 } from "./types";
+import {
+  MIN_ITEMS_FOR_INDEXABLE_TAG,
+  slugifyTag,
+} from "./tag-slug.mjs";
+
+// Re-exported so pages and the sitemap config share one slug implementation.
+export { slugifyTag, MIN_ITEMS_FOR_INDEXABLE_TAG };
 
 export type TaggableItem =
   | ArticleFrontmatter
@@ -23,16 +30,6 @@ export type TagEntry = {
 
 export function displayTagLabel(tag: string): string {
   return tag.trim().toLowerCase() === "go" ? "Go programming language" : tag.trim();
-}
-
-export function slugifyTag(tag: string): string {
-  return tag
-    .trim()
-    .toLocaleLowerCase()
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^\p{Letter}\p{Number}]+/gu, "-")
-    .replace(/^-+|-+$/g, "");
 }
 
 export function createTagIndex(input: TagIndexInput): TagEntry[] {
@@ -76,4 +73,22 @@ export function getTagEntry(
 ): TagEntry | undefined {
   const normalizedSlug = slugifyTag(slug);
   return entries.find((entry) => entry.slug === normalizedSlug);
+}
+
+/** Total number of articles, services and projects grouped under a tag. */
+export function tagItemCount(entry: TagEntry): number {
+  return (
+    entry.items.articles.length +
+    entry.items.services.length +
+    entry.items.projects.length
+  );
+}
+
+/**
+ * A tag page is only worth indexing once it groups enough content to be more
+ * useful than the pages it links to. Thinner archives stay reachable and keep
+ * passing link equity, but are kept out of the index and the sitemap.
+ */
+export function isIndexableTag(entry: TagEntry): boolean {
+  return tagItemCount(entry) >= MIN_ITEMS_FOR_INDEXABLE_TAG;
 }

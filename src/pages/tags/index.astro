@@ -1,0 +1,96 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Section from "../../components/common/Section.astro";
+import Seo from "../../components/Seo.astro";
+import { tagEntries } from "../../lib/list";
+import { displayTagLabel, isIndexableTag, tagItemCount } from "../../lib/tags";
+import { breadcrumbSchema, collectionPageSchema } from "../../lib/seo";
+import { GLOBAL } from "../../lib/variables";
+
+const title = "Topics";
+const description =
+  "Every topic covered across the articles, services, and projects on this site, from Kubernetes and Rust to Linux operations and microVMs.";
+
+// Main topics first, so the page leads with the archives worth exploring.
+const mainTopics = tagEntries.filter(isIndexableTag);
+const otherTopics = tagEntries.filter((entry) => !isIndexableTag(entry));
+---
+
+<Layout>
+  <Fragment slot="head">
+    <Seo
+      title={`${title} • ${GLOBAL.username}`}
+      description={description}
+      canonicalPath="/tags"
+      jsonLd={[
+        collectionPageSchema({ name: title, description, path: "/tags" }),
+        breadcrumbSchema([
+          { name: GLOBAL.username, path: "/" },
+          { name: title, path: "/tags" },
+        ]),
+      ]}
+    />
+  </Fragment>
+  <Section class="py-4 my-8">
+    <div class="flex items-center gap-4 pt-8 pb-8">
+      <h1 class="font-mono text-3xl sm:text-4xl leading-loose">{title}</h1>
+    </div>
+    <p class="text-lg pb-12">
+      Browse by subject. Topics with several pieces of content get their own
+      archive; the rest are listed below so nothing is hard to reach.
+    </p>
+
+    <section class="pb-12">
+      <h2 class="font-mono text-xl sm:text-2xl leading-loose mb-6">
+        Main topics
+      </h2>
+      <ul class="flex flex-col gap-3">
+        {mainTopics.map((entry) => (
+          <li class="flex items-baseline gap-3">
+            <a
+              class="zag-offset underline font-medium"
+              href={`/tags/${entry.slug}`}
+            >
+              {displayTagLabel(entry.label)}
+            </a>
+            <span class="zag-muted zag-transition text-sm">
+              {tagItemCount(entry)} pages
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {otherTopics.length > 0 && (
+      <section class="pb-12">
+        <h2 class="font-mono text-xl sm:text-2xl leading-loose mb-6">
+          Other topics
+        </h2>
+        <ul class="flex flex-wrap gap-x-4 gap-y-2">
+          {otherTopics.map((entry) => (
+            <li>
+              <a
+                class="zag-offset underline text-sm"
+                href={`/tags/${entry.slug}`}
+              >
+                {displayTagLabel(entry.label)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <div class="zag-border-b zag-transition border-t py-8 flex flex-wrap gap-4">
+      <a class="zag-offset underline font-medium" href="/blog">
+        All articles
+      </a>
+      <a class="zag-offset underline font-medium" href="/services">
+        All services
+      </a>
+      <a class="zag-offset underline font-medium" href="/projects">
+        All projects
+      </a>
+    </div>
+  </Section>
+</Layout>

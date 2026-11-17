@@ -10,6 +10,8 @@ import {
   pageUrl,
   sameAsLinks,
 } from "../src/lib/seo.ts";
+import { createTagIndex, isIndexableTag, slugifyTag, tagItemCount } from "../src/lib/tags.ts";
+import { lastmodByPath, thinTagSlugs } from "../src/lib/content-tags.mjs";
 
 test("itemListSchema exposes service names and canonical URLs", () => {
   assert.deepEqual(itemListSchema({
@@ -418,35 +420,6 @@ function withoutCodeFences(source) {
     .join("\n");
 }
 
-
-// --- Content hygiene ------------------------------------------------------
-
-test("no content page repeats its title as a Markdown H1", async () => {
-  const offenders = [];
-
-  for (const { path, source } of await readMarkdownPages()) {
-    const body = withoutCodeFences(source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ""));
-    if (/^# \S/m.test(body)) offenders.push(path);
-  }
-
-  // The layouts already render frontmatter `title` as the page's only H1.
-  assert.deepEqual(offenders, []);
-});
-
-test("every content page has a meta description search engines can show in full", async () => {
-  const offenders = [];
-
-  for (const { path, source } of await readMarkdownPages()) {
-    const match = source.match(/^description:[ \t]*(.+)$/m);
-    assert.ok(match, `${path} has no description`);
-
-    const length = match[1].trim().replace(/^["']|["']$/g, "").length;
-    // Below ~110 a snippet wastes the slot; above ~165 Google truncates it.
-    if (length < 110 || length > 165) offenders.push(`${path} (${length})`);
-  }
-
-  assert.deepEqual(offenders, []);
-});
 test("pageUrl matches the trailing-slash URLs the site serves and the sitemap lists", () => {
   assert.equal(pageUrl("/"), "https://spluca.org/");
   assert.equal(pageUrl("/blog"), "https://spluca.org/blog/");
@@ -495,4 +468,94 @@ test("blog posts can declare a revision date that reaches search engines", async
 
   assert.match(seo, /property="article:modified_time"/);
   assert.match(layout, /modifiedTime=\{frontmatter\.updated\}/);
+});
+
+// --- Tag archives ---------------------------------------------------------
+
+test("a tag archive needs more than one page before it is worth indexing", () => {
+  const article = { title: "A", description: "", tags: ["rust", "solo"], time: 1, featured: false, timestamp: "2026-01-01", filename: "a" };
+  const service = { title: "S", description: "", tags: ["rust"], timestamp: "2026-01-01", filename: "s" };
+
+  const entries = createTagIndex({ articles: [article], services: [service], projects: [] });
+  const rust = entries.find((entry) => entry.slug === "rust");
+  const solo = entries.find((entry) => entry.slug === "solo");
+
+  assert.equal(rust.slug, "rust");
+  assert.equal(tagItemCount(rust), 2);
+  assert.equal(isIndexableTag(rust), true);
+
+  assert.equal(solo.slug, "solo");
+  assert.equal(tagItemCount(solo), 1);
+  assert.equal(isIndexableTag(solo), false);
+});
+
+test("thin tag archives are marked noindex and kept out of the sitemap", async () => {
+  const [tagPage, config] = await Promise.all([
+    readFile("src/pages/tags/[tag].astro", "utf8"),
+    readFile("astro.config.mjs", "utf8"),
+  ]);
+
+  assert.match(tagPage, /noindex=\{!indexable\}/);
+  assert.match(config, /filter: \(page\) => !isThinTagPage\(page\)/);
+});
+
+test("the sitemap and the rendered pages agree on which tags are thin", async () => {
+  const thin = await thinTagSlugs();
+
+  // Tags carried by several articles must stay indexable in both places.
+  assert.equal(thin.has(slugifyTag("Kubernetes")), false);
+  assert.equal(thin.has(slugifyTag("Rust")), false);
+  // A tag used by a single page must not survive in either.
+  assert.equal(thin.has(slugifyTag("science")), true);
+});
+
+test("the topics index exists so tag breadcrumbs do not point at a 404", async () => {
+  const [index, tagPage] = await Promise.all([
+    readFile("src/pages/tags/index.astro", "utf8"),
+    readFile("src/pages/tags/[tag].astro", "utf8"),
+  ]);
+
+  assert.match(index, /canonicalPath="\/tags"/);
+  assert.match(index, /Main topics/);
+  assert.match(index, /href="\/blog"/);
+  assert.match(tagPage, /\{ name: "Topics", path: "\/tags" \}/);
+});
+
+test("the sitemap carries a publication date for every content page", async () => {
+  const lastmod = await lastmodByPath();
+
+  assert.ok(lastmod.has("/blog/micro-virtual-machines/"));
+  assert.ok(lastmod.has("/projects/mpaka/"));
+  // Section indexes inherit the date of their newest entry.
+  assert.ok(lastmod.has("/blog/"));
+  assert.match(lastmod.get("/blog/micro-virtual-machines/"), /^\d{4}-\d{2}-\d{2}T/);
+});
+
+// --- Content hygiene ------------------------------------------------------
+
+test("no content page repeats its title as a Markdown H1", async () => {
+  const offenders = [];
+
+  for (const { path, source } of await readMarkdownPages()) {
+    const body = withoutCodeFences(source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ""));
+    if (/^# \S/m.test(body)) offenders.push(path);
+  }
+
+  // The layouts already render frontmatter `title` as the page's only H1.
+  assert.deepEqual(offenders, []);
+});
+
+test("every content page has a meta description search engines can show in full", async () => {
+  const offenders = [];
+
+  for (const { path, source } of await readMarkdownPages()) {
+    const match = source.match(/^description:[ \t]*(.+)$/m);
+    assert.ok(match, `${path} has no description`);
+
+    const length = match[1].trim().replace(/^["']|["']$/g, "").length;
+    // Below ~110 a snippet wastes the slot; above ~165 Google truncates it.
+    if (length < 110 || length > 165) offenders.push(`${path} (${length})`);
+  }
+
+  assert.deepEqual(offenders, []);
 });
