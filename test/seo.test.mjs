@@ -2,7 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 
-import { absoluteUrl, faqPageSchema, itemListSchema, sameAsLinks } from "../src/lib/seo.ts";
+import {
+  absoluteUrl,
+  breadcrumbSchema,
+  faqPageSchema,
+  itemListSchema,
+  pageUrl,
+  sameAsLinks,
+} from "../src/lib/seo.ts";
 
 test("itemListSchema exposes service names and canonical URLs", () => {
   assert.deepEqual(itemListSchema({
@@ -20,13 +27,13 @@ test("itemListSchema exposes service names and canonical URLs", () => {
         "@type": "ListItem",
         position: 1,
         name: "Cloud Architecture",
-        url: "https://spluca.org/services/cloud-architecture",
+        url: "https://spluca.org/services/cloud-architecture/",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Backend Development",
-        url: "https://spluca.org/services/backend-development",
+        url: "https://spluca.org/services/backend-development/",
       },
     ],
   });
@@ -43,7 +50,7 @@ test("itemListSchema supports project and article collection names", () => {
     name: "Technical Articles",
     path: "/blog",
     items: [{ title: "MicroVMs", filename: "micro-virtual-machines" }],
-  }).itemListElement[0].url, "https://spluca.org/blog/micro-virtual-machines");
+  }).itemListElement[0].url, "https://spluca.org/blog/micro-virtual-machines/");
 });
 
 test("absoluteUrl normalizes site paths without trailing slashes", () => {
@@ -439,4 +446,53 @@ test("every content page has a meta description search engines can show in full"
   }
 
   assert.deepEqual(offenders, []);
+});
+test("pageUrl matches the trailing-slash URLs the site serves and the sitemap lists", () => {
+  assert.equal(pageUrl("/"), "https://spluca.org/");
+  assert.equal(pageUrl("/blog"), "https://spluca.org/blog/");
+  assert.equal(pageUrl("/blog/example"), "https://spluca.org/blog/example/");
+  // Already-absolute URLs (e.g. from generateSourceUrl) are normalized too.
+  assert.equal(pageUrl("https://spluca.org/services/x"), "https://spluca.org/services/x/");
+});
+
+test("absoluteUrl stays slash-free so asset and image URLs keep working", () => {
+  assert.equal(absoluteUrl("spluca.png"), "https://spluca.org/spluca.png");
+  assert.equal(absoluteUrl("apardo-512.jpg"), "https://spluca.org/apardo-512.jpg");
+});
+
+test("breadcrumb entries point at the canonical trailing-slash URLs", () => {
+  const crumbs = breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Articles", path: "/blog" },
+  ]);
+
+  assert.equal(crumbs.itemListElement[0].item, "https://spluca.org/");
+  assert.equal(crumbs.itemListElement[1].item, "https://spluca.org/blog/");
+});
+
+test("the SEO head emits one canonical form and no obsolete language metas", async () => {
+  const seo = await readFile("src/components/Seo.astro", "utf8");
+
+  assert.match(seo, /const canonicalUrl = pageUrl\(canonicalPath\);/);
+  assert.match(seo, /property="og:url" content=\{canonicalUrl\}/);
+  assert.match(seo, /property="og:locale"/);
+  // Both were non-standard and ignored by search engines.
+  assert.doesNotMatch(seo, /http-equiv="content-language"/);
+  assert.doesNotMatch(seo, /name="language"/);
+});
+
+test("noindex pages still pass link equity to the pages they list", async () => {
+  const seo = await readFile("src/components/Seo.astro", "utf8");
+
+  assert.match(seo, /noindex \? "noindex, follow" : "index, follow"/);
+});
+
+test("blog posts can declare a revision date that reaches search engines", async () => {
+  const [seo, layout] = await Promise.all([
+    readFile("src/components/Seo.astro", "utf8"),
+    readFile("src/layouts/BlogLayout.astro", "utf8"),
+  ]);
+
+  assert.match(seo, /property="article:modified_time"/);
+  assert.match(layout, /modifiedTime=\{frontmatter\.updated\}/);
 });

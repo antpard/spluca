@@ -76,6 +76,13 @@ export type ArticleFrontmatter = {
   timestamp: string;
 
   /**
+   * Optional timestamp of the last material revision, in W3C format.
+   * Set it only when the content itself changed; it drives `dateModified`,
+   * `article:modified_time` and the sitemap's `lastmod`.
+   */
+  updated?: string;
+
+  /**
    * The URL of the article on the website
    * (eg. https://zaggonaut.dev/blog/my-article)
    */

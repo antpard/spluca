@@ -1,9 +1,9 @@
 ---
 import {
-  absoluteUrl,
   DEFAULT_SOCIAL_IMAGE,
   imageUrl,
-  SITE_LANGUAGE,
+  pageUrl,
+  SITE_LOCALE,
   type JsonLd,
 } from "../lib/seo";
 import { GLOBAL } from "../lib/variables";
@@ -16,6 +16,7 @@ type Props = {
   ogType?: "website" | "article" | "profile";
   jsonLd?: JsonLd | JsonLd[];
   publishedTime?: string;
+  modifiedTime?: string;
   articleSection?: string;
   articleTags?: string[];
   noindex?: boolean;
@@ -29,12 +30,13 @@ const {
   ogType = "website",
   jsonLd = [],
   publishedTime,
+  modifiedTime,
   articleSection,
   articleTags = [],
   noindex = false,
 } = Astro.props;
 
-const canonicalUrl = absoluteUrl(canonicalPath);
+const canonicalUrl = pageUrl(canonicalPath);
 const socialImage = imageUrl(image);
 const structuredData = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
 
@@ -47,12 +49,11 @@ const defaultImageSize =
 <meta name="description" content={description} />
 <meta
   name="robots"
-  content={noindex ? "noindex, nofollow" : "index, follow"}
+  content={noindex ? "noindex, follow" : "index, follow"}
 />
-<meta http-equiv="content-language" content={SITE_LANGUAGE} />
-<meta name="language" content="English" />
 <link rel="canonical" href={canonicalUrl} />
 <meta property="og:site_name" content={GLOBAL.username} />
+<meta property="og:locale" content={SITE_LOCALE} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={socialImage} />
@@ -71,6 +72,7 @@ const defaultImageSize =
 <meta name="twitter:image" content={socialImage} />
 <meta name="twitter:image:alt" content={title} />
 {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+{modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 {articleSection && <meta property="article:section" content={articleSection} />}
 {articleTags.map((tag) => <meta property="article:tag" content={tag} />)}
 {structuredData.map((data) => (

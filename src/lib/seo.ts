@@ -3,15 +3,31 @@ import { GLOBAL } from "./variables.ts";
 export type JsonLd = Record<string, unknown>;
 
 export const SITE_LANGUAGE = "en";
+export const SITE_LOCALE = "en_US";
 export const DEFAULT_SOCIAL_IMAGE = "spluca.png";
 
 const siteRoot = GLOBAL.rootUrl.replace(/\/+$/, "");
 
+/**
+ * Absolute URL for an arbitrary resource (images, feeds, assets). No trailing
+ * slash is added, because files are not served from directory URLs.
+ */
 export const absoluteUrl = (path = "") => {
   if (/^https?:\/\//i.test(path)) return path;
 
   const normalizedPath = path === "/" ? "" : path.replace(/^\/+|\/+$/g, "");
   return normalizedPath ? `${siteRoot}/${normalizedPath}` : siteRoot;
+};
+
+/**
+ * Absolute URL for a *page*, in the trailing-slash form Astro builds and the
+ * sitemap advertises. Canonical links, Open Graph URLs and structured data must
+ * all agree with the URL the site actually serves, otherwise search engines see
+ * two competing URLs for every page.
+ */
+export const pageUrl = (path = "/") => {
+  const absolute = absoluteUrl(path);
+  return absolute.endsWith("/") ? absolute : `${absolute}/`;
 };
 
 export const imageUrl = (path = DEFAULT_SOCIAL_IMAGE) => absoluteUrl(path);
@@ -26,7 +42,7 @@ export const personSchema = (): JsonLd => ({
   "@type": "Person",
   "@id": `${siteRoot}/#person`,
   name: GLOBAL.username,
-  url: siteRoot,
+  url: pageUrl("/"),
   image: imageUrl(GLOBAL.profileImage),
   description: GLOBAL.longDescription,
   jobTitle: GLOBAL.shortDescription,
@@ -37,7 +53,7 @@ export const websiteSchema = (): JsonLd => ({
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${siteRoot}/#website`,
-  url: siteRoot,
+  url: pageUrl("/"),
   name: GLOBAL.username,
   description: GLOBAL.longDescription,
   publisher: { "@id": `${siteRoot}/#person` },
@@ -53,7 +69,7 @@ export const breadcrumbSchema = (
     "@type": "ListItem",
     position: index + 1,
     name: item.name,
-    item: absoluteUrl(item.path),
+    item: pageUrl(item.path),
   })),
 });
 
@@ -61,18 +77,20 @@ export const blogPostingSchema = (article: {
   title: string;
   description: string;
   timestamp: string;
+  updated?: string;
   filename: string;
   tags?: string[];
   time: number;
 }): JsonLd => ({
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "@id": `${absoluteUrl(`/blog/${article.filename}`)}#article`,
+  "@id": `${pageUrl(`/blog/${article.filename}`)}#article`,
   headline: article.title,
   description: article.description,
   datePublished: article.timestamp,
-  dateModified: article.timestamp,
-  url: absoluteUrl(`/blog/${article.filename}`),
+  dateModified: article.updated ?? article.timestamp,
+  url: pageUrl(`/blog/${article.filename}`),
+  mainEntityOfPage: pageUrl(`/blog/${article.filename}`),
   image: imageUrl(),
   keywords: article.tags?.join(", "),
   timeRequired: `PT${article.time}M`,
@@ -91,7 +109,7 @@ export const serviceSchema = (service: {
   "@type": "Service",
   name: service.title,
   description: service.description,
-  url: absoluteUrl(`/services/${service.filename}`),
+  url: pageUrl(`/services/${service.filename}`),
   image: imageUrl(),
   keywords: service.tags?.join(", "),
   provider: { "@id": `${siteRoot}/#person` },
@@ -109,7 +127,7 @@ export const softwareSourceCodeSchema = (project: {
   "@type": "SoftwareSourceCode",
   name: project.title,
   description: project.description,
-  url: absoluteUrl(`/projects/${project.filename}`),
+  url: pageUrl(`/projects/${project.filename}`),
   image: imageUrl(),
   keywords: project.tags?.join(", "),
   codeRepository: project.githubUrl,
@@ -126,7 +144,7 @@ export const collectionPageSchema = (page: {
   "@type": "CollectionPage",
   name: page.name,
   description: page.description,
-  url: absoluteUrl(page.path),
+  url: pageUrl(page.path),
   isPartOf: { "@id": `${siteRoot}/#website` },
 });
 
@@ -142,7 +160,7 @@ export const itemListSchema = (list: {
     "@type": "ListItem",
     position: index + 1,
     name: item.title,
-    url: absoluteUrl(`${list.path}/${item.filename}`),
+    url: pageUrl(`${list.path}/${item.filename}`),
   })),
 });
 
@@ -151,7 +169,7 @@ export const contactPageSchema = (): JsonLd => ({
   "@type": "ContactPage",
   name: GLOBAL.contactTitle,
   description: GLOBAL.contactLongDescription,
-  url: absoluteUrl("/contact"),
+  url: pageUrl("/contact"),
   mainEntity: { "@id": `${siteRoot}/#person` },
 });
 
