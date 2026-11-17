@@ -1,15 +1,13 @@
 ---
 layout: ../../layouts/BlogLayout.astro
 title: Mikrom June 2026 Update 
-description: "Mikrom is no longer just a deployment idea. It is a Rust-first platform-as-a-service with a complete workspace around it: control plane, routing plane, network services, a dashboard, a CLI, a builder, a scheduler, microVM bootstrapping, eBPF support, and a Dagger-backed CI system that keeps the whole thing reproducible."
+description: "Mikrom as a Rust-first platform-as-a-service: control plane, routing plane, dashboard, CLI, builder, scheduler, microVM bootstrapping, eBPF, and Dagger CI."
 tags: ["firecracker", "cloud-hypervisor", "rust", "mikrom", "6PN", "Neon", "Dagger"]
 time: 11
 featured: true
 timestamp: 2026-06-02T08:15:00+00:00
 filename: mikrom-june-2026-update
 ---
-
-# 🚀 Mikrom June 2026 Update
 
 Mikrom is no longer just a deployment idea. It is a Rust-first platform-as-a-service with a complete workspace around it: control plane, routing plane, network services, a dashboard, a CLI, a builder, a scheduler, microVM bootstrapping, eBPF support, and a [Dagger](https://dagger.io/)-backed CI system that keeps the whole thing reproducible.
 

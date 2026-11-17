@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/BlogLayout.astro
 title: "Introducing Scratch: A Web-Scraping Operations Platform"
-description: "Scratch is a web-scraping operations platform with a Next.js dashboard, a Rust/Axum API, and an opt-in residential proxy network — built to turn raw web data into clean, aggregated datasets for sale across verticals."
+description: "Scratch is a web-scraping operations platform with a Next.js dashboard, a Rust and Axum API, and an opt-in residential proxy network for clean datasets."
 tags: ["Rust", "Axum", "Next.js", "PostgreSQL", "Dagger", "data"]
 time: 6
 featured: true

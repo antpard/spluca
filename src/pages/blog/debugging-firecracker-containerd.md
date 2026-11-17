@@ -1,15 +1,13 @@
 ---
 layout: ../../layouts/BlogLayout.astro
 title: Debugging firecracker-containerd from scratch
-description: A walkthrough of every error we hit setting up firecracker-containerd on a bare-metal Debian host — devmapper, dmsetup PATH issues, glibc mismatches, and how we fixed each one.
+description: "Every error we hit setting up firecracker-containerd on a bare-metal Debian host: devmapper, dmsetup PATH issues, glibc mismatches, and how we fixed each one."
 tags: ["firecracker", "containerd", "devmapper", "go", "mikrom", "linux"]
 time: 12
 featured: true
 timestamp: 2026-04-05T12:00:00+00:00
 filename: debugging-firecracker-containerd
 ---
-
-# 🐞 Debugging firecracker-containerd from scratch
 
 [Mikrom](https://mikrom.es) runs Firecracker microVMs. Until now our `firecracker-agent` talked
 to Firecracker directly via its HTTP API — creating the VM, attaching drives, configuring the

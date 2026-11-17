@@ -9,8 +9,6 @@ timestamp: 2026-10-25T10:00:00+02:00
 filename: rustbox-agentic-ai-use-cases
 ---
 
-# 🤖 The Best Use Cases for RustBox in Agentic AI Systems
-
 Agentic AI systems are useful because they can do more than produce an answer. An agent can inspect a repository, transform a dataset, run a test, call an external tool, or carry out a multi-step workflow.
 
 That ability to act is also where the operational difficulty begins. The moment an agent can execute code or handle customer data, it needs an execution boundary. It needs limits on time, memory, output, and access. Operators need to know which tenant submitted a job, what state it reached, whether it was cancelled, and whether a retry created a duplicate.

@@ -1,15 +1,13 @@
 ---
 layout: ../../layouts/BlogLayout.astro
 title: "Mikrom: Update of the Last 15 Days"
-description: "A comprehensive look at Mikrom's latest updates: two-factor authentication, Personal Access Tokens (PATs), Polar billing integration, CLI snapshot commands, agent stability, and Dagger-powered CI pipelines."
+description: "Mikrom's latest updates: two-factor authentication, Personal Access Tokens, Polar billing, CLI snapshot commands, agent stability, and Dagger-powered CI."
 tags: ["rust", "security", "2FA", "Polar", "CLI", "eBPF", "Dagger", "microVM"]
 time: 7
 featured: true
 timestamp: 2026-07-10T11:58:00+02:00
 filename: mikrom-july-2026-update
 ---
-
-# 🚀 Mikrom: Update of the Last 15 Days
 
 Over the past two weeks, we have been working hard on the **Mikrom** ecosystem—our Rust-first platform-as-a-service for microVM workloads. Our focus during this sprint has been on hardening user account security, integrating a flexible billing and subscription system via **Polar**, expanding CLI capabilities for snapshots and databases, and improving the overall stability of our microVM agent and eBPF data plane.
 

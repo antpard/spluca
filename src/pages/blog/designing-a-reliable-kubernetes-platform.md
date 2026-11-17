@@ -9,8 +9,6 @@ timestamp: 2026-09-12T10:00:00+00:00
 filename: designing-a-reliable-kubernetes-platform
 ---
 
-# 🧭 Designing a Reliable Kubernetes Platform for Small Teams
-
 Kubernetes can provide a strong foundation for production workloads, but a cluster is not the same thing as a platform. A platform gives developers a consistent way to deploy and operate services while giving the team responsible for it a clear model for security, reliability, and recovery.
 
 For a small team, the best platform is usually the smallest one that solves the operational problems you actually have. This article describes the decisions I would make before adding more controllers, abstractions, or infrastructure.

@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/ServiceLayout.astro
 title: "Kubernetes Platform Engineering"
-description: "Kubernetes platform consulting for teams working on deployments, operations, and production workloads. Improve a platform in ways your engineers can understand and operate."
+description: "Kubernetes platform consulting for teams working on deployments, operations, and production workloads, built so your own engineers can run it confidently."
 tags: ["Kubernetes", "Platform Engineering", "Containers", "DevOps", "Observability"]
 featured: true
 timestamp: "2026-04-08"

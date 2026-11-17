@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/ServiceLayout.astro
 title: "Cloud Architecture & Infrastructure"
-description: "Cloud infrastructure consulting and implementation for teams working through reliability, security, or operating-cost questions. Experience with Kubernetes, Firecracker microVMs, serverless platforms, and infrastructure as code."
+description: "Cloud infrastructure consulting for teams facing reliability, security, or operating-cost questions, across Kubernetes, microVMs, serverless, and IaC."
 tags: ["Cloud", "Kubernetes", "Firecracker", "Serverless", "Infrastructure"]
 featured: true
 timestamp: "2026-04-06"

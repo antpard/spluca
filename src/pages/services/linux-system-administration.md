@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/ServiceLayout.astro
 title: "Linux System Administration"
-description: "Linux server hardening, administration, and incident-focused support for Red Hat and Debian-based systems. Work through security, networking, patching, and reliability concerns across VPS, cloud, and bare-metal infrastructure."
+description: "Linux server hardening, administration, and incident-focused support for Red Hat and Debian systems across VPS, cloud, and bare-metal infrastructure."
 tags: ["Linux", "SysAdmin", "Red Hat", "Debian", "Security", "Networking"]
 featured: true
 timestamp: "2026-04-07"

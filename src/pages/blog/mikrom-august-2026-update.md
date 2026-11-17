@@ -1,15 +1,13 @@
 ---
 layout: ../../layouts/BlogLayout.astro
 title: "Mikrom August 2026 Update"
-description: "A recap of Mikrom's work since July 10: production-grade Infrastructure as Code (Terraform for GCP and AWS, Debian packaging, Ansible, and a Ceph-backed storage layer), real-time log streaming and metrics, IPv6/eBPF and DNS networking fixes, and security hardening."
+description: "Mikrom's infrastructure-as-code month: Terraform for GCP and AWS, Debian packaging, Ansible, Ceph storage, log streaming, and IPv6/eBPF networking fixes."
 tags: ["terraform", "ansible", "ceph", "rust", "eBPF", "observability", "microVM"]
 time: 8
 featured: true
 timestamp: 2026-08-06T12:00:00+02:00
 filename: mikrom-august-2026-update
 ---
-
-# 🚀 Mikrom August 2026 Update
 
 The past few weeks have been about something quieter than a headline feature: turning Mikrom from a platform that *runs* into a platform that can be **stood up, packaged, and operated** like real production infrastructure. The change is not a headline feature but a shift in the project's center of gravity. What was delegated to ad hoc startup scripts and hand-rolled deployment steps is now expressed as infrastructure as code, shipped as Debian packages, and deployed with Ansible and Terraform across GCP and AWS.
 

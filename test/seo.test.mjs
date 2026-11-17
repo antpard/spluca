@@ -102,15 +102,11 @@ test("services include focused Kubernetes work without duplicate backend pages",
 });
 
 test("project pages expose evidence-based case studies with service links", async () => {
-  const [mikrom, scratch] = await Promise.all([
-    readFile("src/pages/projects/mikrom.md", "utf8"),
-    readFile("src/pages/projects/scratch.md", "utf8"),
-  ]);
+  const mpaka = await readFile("src/pages/projects/mpaka.md", "utf8");
 
-  assert.match(mikrom, /## Case study: building an isolated edge platform/);
-  assert.match(mikrom, /\]\(\/services\/kubernetes-platform-engineering\)/);
-  assert.match(scratch, /## Case study: operating reliable data extraction/);
-  assert.match(scratch, /\]\(\/services\/backend-development\)/);
+  assert.match(mpaka, /## Case study: designing a boundary before a sandbox/);
+  assert.match(mpaka, /\]\(\/services\/cloud-architecture\)/);
+  assert.match(mpaka, /\]\(\/services\/backend-development\)/);
 });
 
 test("service layout provides a descriptive contact conversion link", async () => {
@@ -121,13 +117,9 @@ test("service layout provides a descriptive contact conversion link", async () =
 });
 
 test("project case studies provide a descriptive contact link", async () => {
-  const [mikrom, scratch] = await Promise.all([
-    readFile("src/pages/projects/mikrom.md", "utf8"),
-    readFile("src/pages/projects/scratch.md", "utf8"),
-  ]);
+  const mpaka = await readFile("src/pages/projects/mpaka.md", "utf8");
 
-  assert.match(mikrom, /\]\(\/contact\)/);
-  assert.match(scratch, /\]\(\/contact\)/);
+  assert.match(mpaka, /\]\(\/contact\)/);
 });
 
 test("project detail layout presents a case study at a glance", async () => {
@@ -183,16 +175,16 @@ test("SEO articles target focused infrastructure questions and link to relevant 
   assert.match(articles[2], /\]\(\/services\/cloud-architecture\)/);
 });
 
-test("new SEO articles follow the blog's emoji heading style", async () => {
+test("articles keep their emoji section headings below the page H1", async () => {
   const articles = await Promise.all([
     readFile("src/pages/blog/designing-a-reliable-kubernetes-platform.md", "utf8"),
     readFile("src/pages/blog/rust-vs-go-for-infrastructure-backends.md", "utf8"),
     readFile("src/pages/blog/microvms-vs-containers-for-multitenant-workloads.md", "utf8"),
   ]);
 
-  assert.match(articles[0], /# 🧭 Designing a Reliable Kubernetes Platform for Small Teams/);
-  assert.match(articles[1], /# 🦀 Rust vs Go for Infrastructure Backends/);
-  assert.match(articles[2], /# 🧱 MicroVMs vs Containers for Multi-Tenant Workloads/);
+  for (const article of articles) {
+    assert.match(article, /^## \p{Extended_Pictographic}/mu);
+  }
 });
 
 test("home article section limits the list to five and links to the full blog", async () => {
@@ -321,7 +313,7 @@ test("older articles have specific metadata and internal discovery links", async
   ]);
 
   assert.match(microvms, /title: "MicroVMs for Secure Multi-Tenant Edge Workloads"/);
-  assert.match(microvms, /\]\(\/projects\/mikrom\)/);
+  assert.match(microvms, /\]\(\/services\/cloud-architecture\)/);
   assert.match(grpc, /title: "gRPC and Protocol Buffers for Backend Services"/);
   assert.match(grpc, /\]\(\/services\/backend-development\)/);
   assert.match(knative, /title: "Knative for Serverless Workloads on Kubernetes"/);
@@ -383,4 +375,68 @@ test("service introductions describe client problems before listing technologies
   assert.match(kubernetes, /delivery bottlenecks or operational risk/);
   assert.match(backend, /slow delivery, unreliable integrations, or difficult-to-change services/);
   assert.match(linux, /security gaps, recurring incidents, or unclear operational ownership/);
+});
+
+// --- Technical SEO guards -------------------------------------------------
+
+const MARKDOWN_DIRS = ["src/pages/blog", "src/pages/projects", "src/pages/services"];
+
+/** Reads every Markdown content page as `{ path, source }`. */
+async function readMarkdownPages() {
+  const pages = [];
+
+  for (const dir of MARKDOWN_DIRS) {
+    for (const file of await readdir(dir)) {
+      if (!file.endsWith(".md")) continue;
+      pages.push({ path: `${dir}/${file}`, source: await readFile(`${dir}/${file}`, "utf8") });
+    }
+  }
+
+  return pages;
+}
+
+/** Strips fenced code blocks so `# comment` lines are not read as headings. */
+function withoutCodeFences(source) {
+  let fenced = false;
+
+  return source
+    .split("\n")
+    .filter((line) => {
+      if (/^\s*(```|~~~)/.test(line)) {
+        fenced = !fenced;
+        return false;
+      }
+      return !fenced;
+    })
+    .join("\n");
+}
+
+
+// --- Content hygiene ------------------------------------------------------
+
+test("no content page repeats its title as a Markdown H1", async () => {
+  const offenders = [];
+
+  for (const { path, source } of await readMarkdownPages()) {
+    const body = withoutCodeFences(source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ""));
+    if (/^# \S/m.test(body)) offenders.push(path);
+  }
+
+  // The layouts already render frontmatter `title` as the page's only H1.
+  assert.deepEqual(offenders, []);
+});
+
+test("every content page has a meta description search engines can show in full", async () => {
+  const offenders = [];
+
+  for (const { path, source } of await readMarkdownPages()) {
+    const match = source.match(/^description:[ \t]*(.+)$/m);
+    assert.ok(match, `${path} has no description`);
+
+    const length = match[1].trim().replace(/^["']|["']$/g, "").length;
+    // Below ~110 a snippet wastes the slot; above ~165 Google truncates it.
+    if (length < 110 || length > 165) offenders.push(`${path} (${length})`);
+  }
+
+  assert.deepEqual(offenders, []);
 });

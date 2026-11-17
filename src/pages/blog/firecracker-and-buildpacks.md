@@ -1,15 +1,13 @@
 ---
 layout: ../../layouts/BlogLayout.astro
 title: Firecracker and Buildpacks 
-description: Firecracker and Buildpacks integration 
+description: "How we integrated Cloud Native Buildpacks into the Mikrom API, so a developer goes from source code to a running Firecracker microVM in one HTTP request."
 tags: ["firecracker", "buildpacks", "go", "mikrom"]
 time: 15 
 featured: true
 timestamp: 2026-03-29T15:15:00+00:00
 filename: firecracker-and-buildpacks
 ---
-
-# 🚀 From Source Code to Firecracker VM in One API Call: Integrating Cloud Native Buildpacks into Mikrom
 
 [Mikrom](https://mikrom.es) is an orchestration layer for [Firecracker](https://firecracker-microvm.github.io/) microVMs. Until recently, creating a VM required you to already have a kernel and a root filesystem (`rootfs.ext4`) sitting somewhere on disk. That's fine for infrastructure operators, but it creates friction for developers who just want to run their application inside a microVM.
 

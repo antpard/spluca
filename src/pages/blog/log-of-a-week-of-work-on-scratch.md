@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/BlogLayout.astro
 title: "Log of a Week of Work on Scratch"
-description: "A technical log of one week on Scratch: LLM-based extraction fallback and selector repair, JSON-API and RSS/Atom extraction paths, a worker-owned Chromium fixing bot-block failures, instant job dispatch via Postgres LISTEN/NOTIFY, a public OpenAPI document with TypeScript/Python SDKs, TOTP 2FA, and Polar.sh billing."
+description: "A week on Scratch: LLM extraction fallback, JSON-API and RSS paths, worker-owned Chromium, Postgres LISTEN/NOTIFY dispatch, OpenAPI SDKs, and TOTP 2FA."
 tags: ["Rust", "Axum", "Next.js", "PostgreSQL", "NATS", "LLM", "OpenAPI"]
 time: 9
 featured: true

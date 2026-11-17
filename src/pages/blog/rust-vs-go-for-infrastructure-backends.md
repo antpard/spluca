@@ -9,8 +9,6 @@ timestamp: 2026-09-12T10:05:00+00:00
 filename: rust-vs-go-for-infrastructure-backends
 ---
 
-# 🦀 Rust vs Go for Infrastructure Backends
-
 Rust and Go are both strong choices for infrastructure software, but they encourage different trade-offs. The right decision depends less on a language benchmark and more on the failure modes, interfaces, deployment model, and maintenance expectations of the system.
 
 ## 🦀 When Rust is the better fit

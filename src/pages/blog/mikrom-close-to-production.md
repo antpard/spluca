@@ -1,15 +1,13 @@
 ---
 layout: ../../layouts/BlogLayout.astro
 title: "Mikrom Is Close to Production"
-description: "Since the August update, Mikrom closed the gaps between a reproducible platform and one you can trust with someone else's workload: a Cloudflare edge that replaces the hand-rolled ACME stack, a fully self-hosted Neon storage plane on Ceph, a security posture instead of a patch list, an audit trail, and reliability fixes under the microVMs. What's left is the multi-tenant product surface."
+description: "Mikrom moves toward production: a Cloudflare edge replacing the hand-rolled ACME stack, self-hosted Neon storage on Ceph, an audit trail, and microVM fixes."
 tags: ["cloudflare", "neon", "postgres", "security", "observability", "microVM"]
 time: 8
 featured: true
 timestamp: 2026-08-30T12:00:00+02:00
 filename: mikrom-close-to-production
 ---
-
-# 🚀 Mikrom Is Close to Production
 
 The [August update](/blog/mikrom-august-2026-update) argued that Mikrom had graduated from a platform that *runs* to one that can be **stood up, packaged, and operated** — reproducible with Terraform and Ansible, shipped as Debian packages, served from Ceph-backed storage. That was the shift from "only its author can bring it up" to "a second engineer can clone the repo and get a working platform."
 

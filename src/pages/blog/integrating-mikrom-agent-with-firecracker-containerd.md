@@ -1,15 +1,13 @@
 ---
 layout: ../../layouts/BlogLayout.astro
 title: Integrating mikrom-agent with firecracker-containerd
-description: How we wired mikrom-agent to the firecracker-containerd runtime shim, and the two bugs we had to fix along the way — a missing proto field and a silent in-VM panic caused by a proto3 zero-value serialization quirk.
+description: "Wiring mikrom-agent to the firecracker-containerd runtime shim, and the two bugs behind it: a missing proto field and a proto3 zero-value panic inside the VM."
 tags: ["firecracker", "containerd", "grpc", "go", "mikrom", "protobuf", "debugging"]
 time: 14
 featured: true
 timestamp: 2026-04-07T10:00:00+00:00
 filename: integrating-mikrom-agent-with-firecracker-containerd
 ---
-
-# 🔌 Integrating mikrom-agent with firecracker-containerd
 
 [Mikrom Agent](https://github.com/spluca/mikrom-agent) is the gRPC service that manages Firecracker microVMs on each host in the Mikrom platform. It delegates VM lifecycle to [firecracker-containerd](https://github.com/firecracker-microvm/firecracker-containerd): our agent calls `containerd.Pull`, `containerd.NewContainer`, and `container.NewTask`, and the `aws.firecracker` runtime shim handles the rest.
 

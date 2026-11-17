@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/BlogLayout.astro
 title: Guerrilla Open Manifesto 
-description: The Guerilla Open Access Manifesto is a document published by Aaron Swartz
+description: "Aaron Swartz's Guerilla Open Access Manifesto in full: why locking up the world's scientific and cultural heritage is unjust, and the case for sharing it."
 tags: ["manifesto", "activism", "science"]
 time: 7 
 featured: true
